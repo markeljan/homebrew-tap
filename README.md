@@ -9,14 +9,34 @@ domains-fun doctor
 
 Homebrew verifies the versioned package against the SHA-256 digest in [the formula](Formula/domains-fun.rb). The bundle comes directly from [domains.fun](https://domains.fun/downloads/SHA256SUMS) and uses Homebrew’s Node.js runtime. It has no npm installation step.
 
+## Audit a domain list offline
+
+Start with a sample or read your own registrar export through standard input.
+
+```sh
+printf '%s\n' 'Domain,Expiry,AutoRenew' 'example.com,2031-12-01,Off' | domains-fun audit
+domains-fun audit < names.csv
+```
+
+The audit prints counts by registrar, expiry window and auto-renew status. It separates past and inactive names, flags conflicts and keeps the original domain names out of the output. Use one UTF-8 CSV, TSV or text list up to 2 MB and 10,000 rows.
+
+```sh
+domains-fun audit --rates < names.csv
+```
+
+The optional `--rates` flag downloads one public price table and matches names locally. Standard Porkbun estimates are in US cents. The report shows how many prices were missing from the annual and next-30-day subtotals. Check premium prices with your registrar.
+
+Open the [CSV combiner](https://domains.fun/domain-portfolio-import) to resolve conflicting records or create a private renewal calendar.
+
 ## Look up one domain
 
 ```sh
+domains-fun plan example.com
 domains-fun value example.com
 domains-fun search studio
 ```
 
-Both commands use the public service. Estimates are a starting point for research. A listing can change after you look it up.
+These commands use the public service. The plan command sends one name for an estimate and possible buyer audiences. It skips DNS. The value command can query public DNS. Estimates are a starting point for research. A listing can change after you look it up.
 
 ## Review a private portfolio
 
