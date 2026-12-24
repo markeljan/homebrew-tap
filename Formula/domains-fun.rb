@@ -1,8 +1,8 @@
 class DomainsFun < Formula
   desc "Research domain prices, review offers and track renewals from your terminal"
   homepage "https://domains.fun/developers#cli"
-  url "https://domains.fun/downloads/domains-fun-cli-1.1.0.tgz"
-  sha256 "a7007fc5419bdcef076aed7c233b189db7a5c2e45c36d9d0825df7b123f5274a"
+  url "https://domains.fun/downloads/domains-fun-cli-1.2.0.tgz"
+  sha256 "674530ee1272a1d3578456df93aedc3a0d2c32c6466ed918e6b97948c76f1190"
   license :cannot_represent
 
   depends_on "node"
@@ -12,7 +12,9 @@ class DomainsFun < Formula
   end
 
   test do
-    assert_match "domains.fun for Node.js", shell_output("#{bin}/domains-fun --help")
+    help = shell_output("#{bin}/domains-fun --help")
+    assert_match "domains.fun for Node.js", help
+    assert_match "domains-fun vercel --csv", help
     (testpath/"names.csv").write <<~CSV
       Domain,Expiry,AutoRenew
       example.com,2032-12-01,Off

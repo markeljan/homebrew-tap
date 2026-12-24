@@ -28,6 +28,18 @@ The optional `--rates` flag downloads one public price table and matches names l
 
 Open the [CSV combiner](https://domains.fun/domain-portfolio-import) to resolve conflicting records or create a private renewal calendar.
 
+## Audit a Vercel team
+
+If you already use the [Vercel CLI](https://vercel.com/docs/cli/api), check your current team from the terminal. This reads from Vercel. The audit runs locally and prints totals without domain names.
+
+```sh
+domains-fun vercel --csv | domains-fun audit
+```
+
+Append a team slug after `--csv` to select another team. The CSV includes purchases and transfers only. Project links are skipped. Expired, undated or unverified records are marked inactive. The CSV contains private domain names, so keep it out of chat and shared logs. You can also [review your Vercel export in the browser](https://domains.fun/vercel-domain-export).
+
+Already installed an older version? Run `brew update` and `brew upgrade markeljan/tap/domains-fun`.
+
 ## Look up one domain
 
 ```sh
